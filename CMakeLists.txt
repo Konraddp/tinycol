@@ -6,6 +6,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 add_library(tinycol_lib
     src/csv_reader.cpp
+    src/dictionary.cpp
 )
 
 target_include_directories(tinycol_lib PUBLIC include)
