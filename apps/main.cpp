@@ -1,5 +1,6 @@
 #include <tinycol/csv_reader.hpp>
 #include <tinycol/dictionary.hpp>
+#include <tinycol/query.hpp>
 #include <cstdint>
 #include <exception>
 #include <iostream>
@@ -32,6 +33,11 @@ int main() {
         // Round trip: decoding must give back the original values
         bool ok = tinycol::dictionary_decode(dict) == strings;
         std::cout << "round trip: " << (ok ? "OK" : "FAILED") << "\n";
+
+        // Query test: both versions must return the same count
+        std::cout << "count Cash (strings): " << tinycol::count_equal(strings, "Cash") << "\n";
+        std::cout << "count Cash (codes):   " << tinycol::count_equal(dict, "Cash") << "\n";
+        std::cout << "count Visa (codes):   " << tinycol::count_equal(dict, "Visa") << "\n";
 
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";
