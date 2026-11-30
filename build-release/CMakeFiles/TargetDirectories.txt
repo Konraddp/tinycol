@@ -1,0 +1,5 @@
+/Users/konradpolczynski/tinycol/build-release/CMakeFiles/tinycol_lib.dir
+/Users/konradpolczynski/tinycol/build-release/CMakeFiles/tinycol.dir
+/Users/konradpolczynski/tinycol/build-release/CMakeFiles/bench_count.dir
+/Users/konradpolczynski/tinycol/build-release/CMakeFiles/edit_cache.dir
+/Users/konradpolczynski/tinycol/build-release/CMakeFiles/rebuild_cache.dir

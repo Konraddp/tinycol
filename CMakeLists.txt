@@ -15,3 +15,6 @@ target_compile_options(tinycol_lib PRIVATE -Wall -Wextra -Wpedantic)
 
 add_executable(tinycol apps/main.cpp)
 target_link_libraries(tinycol PRIVATE tinycol_lib)
+
+add_executable(bench_count bench/bench_count.cpp)
+target_link_libraries(bench_count PRIVATE tinycol_lib)

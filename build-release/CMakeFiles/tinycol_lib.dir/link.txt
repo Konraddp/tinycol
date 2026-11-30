@@ -1,0 +1,2 @@
+/Library/Developer/CommandLineTools/usr/bin/ar qc libtinycol_lib.a CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o CMakeFiles/tinycol_lib.dir/src/query.cpp.o
+/Library/Developer/CommandLineTools/usr/bin/ranlib libtinycol_lib.a
