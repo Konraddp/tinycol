@@ -11,6 +11,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/konradpolczynski/tinycol/src/csv_reader.cpp" "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o.d"
   "/Users/konradpolczynski/tinycol/src/dictionary.cpp" "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o.d"
   "/Users/konradpolczynski/tinycol/src/query.cpp" "CMakeFiles/tinycol_lib.dir/src/query.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/query.cpp.o.d"
+  "/Users/konradpolczynski/tinycol/src/storage.cpp" "CMakeFiles/tinycol_lib.dir/src/storage.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/storage.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

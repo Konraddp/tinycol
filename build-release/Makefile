@@ -155,6 +155,19 @@ bench_count/fast:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_count.dir/build.make CMakeFiles/bench_count.dir/build
 .PHONY : bench_count/fast
 
+#=============================================================================
+# Target rules for targets named bench_storage
+
+# Build rule for target.
+bench_storage: cmake_check_build_system
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 bench_storage
+.PHONY : bench_storage
+
+# fast build rule for target.
+bench_storage/fast:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/build
+.PHONY : bench_storage/fast
+
 apps/main.o: apps/main.cpp.o
 .PHONY : apps/main.o
 
@@ -202,6 +215,30 @@ bench/bench_count.s: bench/bench_count.cpp.s
 bench/bench_count.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_count.dir/build.make CMakeFiles/bench_count.dir/bench/bench_count.cpp.s
 .PHONY : bench/bench_count.cpp.s
+
+bench/bench_storage.o: bench/bench_storage.cpp.o
+.PHONY : bench/bench_storage.o
+
+# target to build an object file
+bench/bench_storage.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/bench/bench_storage.cpp.o
+.PHONY : bench/bench_storage.cpp.o
+
+bench/bench_storage.i: bench/bench_storage.cpp.i
+.PHONY : bench/bench_storage.i
+
+# target to preprocess a source file
+bench/bench_storage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/bench/bench_storage.cpp.i
+.PHONY : bench/bench_storage.cpp.i
+
+bench/bench_storage.s: bench/bench_storage.cpp.s
+.PHONY : bench/bench_storage.s
+
+# target to generate assembly for a file
+bench/bench_storage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/bench/bench_storage.cpp.s
+.PHONY : bench/bench_storage.cpp.s
 
 src/csv_reader.o: src/csv_reader.cpp.o
 .PHONY : src/csv_reader.o
@@ -275,6 +312,30 @@ src/query.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/query.cpp.s
 .PHONY : src/query.cpp.s
 
+src/storage.o: src/storage.cpp.o
+.PHONY : src/storage.o
+
+# target to build an object file
+src/storage.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/storage.cpp.o
+.PHONY : src/storage.cpp.o
+
+src/storage.i: src/storage.cpp.i
+.PHONY : src/storage.i
+
+# target to preprocess a source file
+src/storage.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/storage.cpp.i
+.PHONY : src/storage.cpp.i
+
+src/storage.s: src/storage.cpp.s
+.PHONY : src/storage.s
+
+# target to generate assembly for a file
+src/storage.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/storage.cpp.s
+.PHONY : src/storage.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -284,6 +345,7 @@ help:
 	@echo "... edit_cache"
 	@echo "... rebuild_cache"
 	@echo "... bench_count"
+	@echo "... bench_storage"
 	@echo "... tinycol"
 	@echo "... tinycol_lib"
 	@echo "... apps/main.o"
@@ -292,6 +354,9 @@ help:
 	@echo "... bench/bench_count.o"
 	@echo "... bench/bench_count.i"
 	@echo "... bench/bench_count.s"
+	@echo "... bench/bench_storage.o"
+	@echo "... bench/bench_storage.i"
+	@echo "... bench/bench_storage.s"
 	@echo "... src/csv_reader.o"
 	@echo "... src/csv_reader.i"
 	@echo "... src/csv_reader.s"
@@ -301,6 +366,9 @@ help:
 	@echo "... src/query.o"
 	@echo "... src/query.i"
 	@echo "... src/query.s"
+	@echo "... src/storage.o"
+	@echo "... src/storage.i"
+	@echo "... src/storage.s"
 .PHONY : help
 
 

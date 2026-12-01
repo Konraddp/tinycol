@@ -8,6 +8,7 @@ add_library(tinycol_lib
     src/csv_reader.cpp
     src/dictionary.cpp
     src/query.cpp
+    src/storage.cpp
 )
 
 target_include_directories(tinycol_lib PUBLIC include)
@@ -18,3 +19,6 @@ target_link_libraries(tinycol PRIVATE tinycol_lib)
 
 add_executable(bench_count bench/bench_count.cpp)
 target_link_libraries(bench_count PRIVATE tinycol_lib)
+
+add_executable(bench_storage bench/bench_storage.cpp)
+target_link_libraries(bench_storage PRIVATE tinycol_lib)

@@ -66,6 +66,7 @@ CMAKE_BINARY_DIR = /Users/konradpolczynski/tinycol/build-release
 all: CMakeFiles/tinycol_lib.dir/all
 all: CMakeFiles/tinycol.dir/all
 all: CMakeFiles/bench_count.dir/all
+all: CMakeFiles/bench_storage.dir/all
 .PHONY : all
 
 # The main recursive "preinstall" target.
@@ -76,6 +77,7 @@ preinstall:
 clean: CMakeFiles/tinycol_lib.dir/clean
 clean: CMakeFiles/tinycol.dir/clean
 clean: CMakeFiles/bench_count.dir/clean
+clean: CMakeFiles/bench_storage.dir/clean
 .PHONY : clean
 
 #=============================================================================
@@ -85,12 +87,12 @@ clean: CMakeFiles/bench_count.dir/clean
 CMakeFiles/tinycol_lib.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=5,6,7,8 "Built target tinycol_lib"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=7,8,9,10,11 "Built target tinycol_lib"
 .PHONY : CMakeFiles/tinycol_lib.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/tinycol_lib.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 4
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 5
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tinycol_lib.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 0
 .PHONY : CMakeFiles/tinycol_lib.dir/rule
@@ -111,12 +113,12 @@ CMakeFiles/tinycol_lib.dir/clean:
 CMakeFiles/tinycol.dir/all: CMakeFiles/tinycol_lib.dir/all
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol.dir/build.make CMakeFiles/tinycol.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol.dir/build.make CMakeFiles/tinycol.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=3,4 "Built target tinycol"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=5,6 "Built target tinycol"
 .PHONY : CMakeFiles/tinycol.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/tinycol.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/tinycol.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 0
 .PHONY : CMakeFiles/tinycol.dir/rule
@@ -142,7 +144,7 @@ CMakeFiles/bench_count.dir/all: CMakeFiles/tinycol_lib.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/bench_count.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 6
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 7
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/bench_count.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 0
 .PHONY : CMakeFiles/bench_count.dir/rule
@@ -155,6 +157,32 @@ bench_count: CMakeFiles/bench_count.dir/rule
 CMakeFiles/bench_count.dir/clean:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_count.dir/build.make CMakeFiles/bench_count.dir/clean
 .PHONY : CMakeFiles/bench_count.dir/clean
+
+#=============================================================================
+# Target rules for target CMakeFiles/bench_storage.dir
+
+# All Build rule for target.
+CMakeFiles/bench_storage.dir/all: CMakeFiles/tinycol_lib.dir/all
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/depend
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/build
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=3,4 "Built target bench_storage"
+.PHONY : CMakeFiles/bench_storage.dir/all
+
+# Build rule for subdir invocation for target.
+CMakeFiles/bench_storage.dir/rule: cmake_check_build_system
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 7
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/bench_storage.dir/all
+	$(CMAKE_COMMAND) -E cmake_progress_start /Users/konradpolczynski/tinycol/build-release/CMakeFiles 0
+.PHONY : CMakeFiles/bench_storage.dir/rule
+
+# Convenience name for target.
+bench_storage: CMakeFiles/bench_storage.dir/rule
+.PHONY : bench_storage
+
+# clean rule for target.
+CMakeFiles/bench_storage.dir/clean:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/clean
+.PHONY : CMakeFiles/bench_storage.dir/clean
 
 #=============================================================================
 # Special targets to cleanup operation of make.

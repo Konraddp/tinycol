@@ -45,4 +45,5 @@ set(CMAKE_DEPEND_INFO_FILES
   "CMakeFiles/tinycol_lib.dir/DependInfo.cmake"
   "CMakeFiles/tinycol.dir/DependInfo.cmake"
   "CMakeFiles/bench_count.dir/DependInfo.cmake"
+  "CMakeFiles/bench_storage.dir/DependInfo.cmake"
   )

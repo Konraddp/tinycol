@@ -5,6 +5,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o.d"
   "CMakeFiles/tinycol_lib.dir/src/query.cpp.o"
   "CMakeFiles/tinycol_lib.dir/src/query.cpp.o.d"
+  "CMakeFiles/tinycol_lib.dir/src/storage.cpp.o"
+  "CMakeFiles/tinycol_lib.dir/src/storage.cpp.o.d"
   "libtinycol_lib.a"
   "libtinycol_lib.pdb"
 )
