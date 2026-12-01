@@ -1,8 +1,8 @@
 # tinycol
 
 A small columnar storage engine in C++20. It loads CSV data into typed columns,
-compresses string columns with dictionary encoding, stores tables in its own
-binary format, and runs filters directly on the compressed codes, without
+compresses them with dictionary encoding and bit-packing, stores tables in its
+own binary format, and runs filters directly on the compressed codes, without
 decoding the strings.
 
 I built this to understand from the inside how columnar formats like Parquet
@@ -15,6 +15,12 @@ standalone project to explore the same ideas end to end.
 Synthetic dataset, 10 million rows, three columns, string column with 5 distinct
 values (`scripts/generate_data.py`, fixed seed). Best of 10 runs, Release build,
 Apple Clang 16 on an Apple M1 Pro.
+
+| | |
+|---|---|
+| Filter on dictionary codes vs. strings | **36x faster** |
+| File size vs. CSV | **7.5x smaller** |
+| Load time vs. CSV | **40x faster** |
 
 ### Filtering on dictionary codes
 
@@ -37,19 +43,20 @@ Why it is faster:
 
 ### Binary file format vs. CSV
 
-| | CSV | tinycol | |
+| | CSV | tinycol (plain) | tinycol (bit-packed) |
 |---|---|---|---|
-| Load 10M rows | 4,125 ms | 154 ms | **27x faster** |
-| File size | 125 MB | 191 MB | 1.5x larger |
+| File size | 125 MB | 191 MB | **16.7 MB** (7.5x smaller than CSV) |
+| Load 10M rows | 4,189 ms | 154 ms | **104 ms** (40x faster than CSV) |
 
 Loading CSV means splitting and parsing 30 million text cells. The tinycol file
-stores numbers as raw bytes, so each integer column is read with a single block
-copy. Loading a table and writing it back gives an identical table (verified in
-the benchmark).
+stores numbers in binary, so no parsing is needed. Loading a table and writing
+it back gives an identical table (verified in the benchmark).
 
-The file is larger because integers are currently stored as plain 64-bit
-values: a `3` takes 1 byte as text but 8 bytes as `int64_t`. With bit-packing
-(next on the roadmap) the same data would need about 17 MB.
+With bit-packing, each value uses only as many bits as the column's range
+requires (e.g. 3 bits for 1–6 passengers instead of 64). Bit-packing made
+loading *faster*, not slower: unpacking costs a few shift and mask operations
+per value, which is cheaper than moving 11x more bytes through memory.
+The bottleneck is data volume, not computation.
 
 ## How it works
 
@@ -74,18 +81,28 @@ dictionary: ["Cash", "Card"]
 codes:      [0, 1, 0, 0, 1]
 ```
 
+**Bit-packing with frame of reference.** Each integer is stored as its distance
+from the column's minimum, using just enough bits for the largest distance.
+Values are written back to back into 64-bit words, crossing word boundaries
+where needed. Dictionary codes are packed the same way.
+
+```
+passengers: [3, 1, 6, 2]   min 1, max distance 5 → 3 bits per value
+stored:     [2, 0, 5, 1]   4 values x 3 bits = 12 bits instead of 256
+```
+
 **File format.** A small header followed by one block per column:
 
 ```
 header   magic "TCOL" | version | column count | row count
 column   name | encoding (1 byte)
-         Int64:      row count x 8 bytes
-         Dictionary: dictionary size | entries (length + bytes) | row count x 4-byte codes
+         Int64:      base (8 bytes) | bit width (1 byte) | bit-packed values
+         Dictionary: dictionary size | entries (length + bytes) | bit-packed codes
 ```
 
-The magic number rejects files that are not tinycol files, and the version
-field allows the format to change later (e.g. for bit-packing) without
-misreading old files.
+The magic number rejects files that are not tinycol files. The version field
+lets the format evolve: the reader still accepts version 1 files, which stored
+values unpacked.
 
 ## Build and run
 
@@ -106,7 +123,7 @@ python3 scripts/generate_data.py 10000000
 ## Project structure
 
 ```
-include/tinycol/   public headers (table, csv_reader, dictionary, query, storage)
+include/tinycol/   public headers (table, csv_reader, dictionary, bitpack, query, storage)
 src/               library implementation
 apps/              command-line program
 bench/             benchmarks
@@ -121,7 +138,10 @@ scripts/           test data generator
 - **Validation at the boundary.** `Table::add_column` rejects duplicate names
   and columns of the wrong length, so every `Table` is consistent by
   construction. The CSV reader reports errors with file and line number, the
-  file reader rejects unknown files, versions and encodings.
+  file reader rejects unknown files, versions, encodings and bit widths.
+- **Versioned file format.** Each column stores its encoding, and the header
+  stores the format version. New encodings can be added without breaking old
+  files.
 - **Move semantics.** Values are moved, not copied, from the CSV buffers into
   columns and into the table.
 
@@ -132,15 +152,17 @@ scripts/           test data generator
   turns the whole column into a string column.
 - Dictionary columns are decoded back to strings when a file is loaded.
   Keeping the codes in memory would make loading and querying faster.
+- One outlier widens the bit width of a whole column. Splitting columns into
+  chunks with their own base and width would limit this.
 - The file format assumes a little-endian machine (true for x86 and ARM).
 - Benchmarks use synthetic, uniformly distributed data and a single query type.
 
 ## Roadmap
 
 - [x] Own binary file format, so data is parsed from CSV only once
-- [ ] Bit-packing for integer columns and dictionary codes
+- [x] Bit-packing for integer columns and dictionary codes
 - [ ] Keep dictionary codes in memory after loading
+- [ ] Chunks with per-chunk bit width and min/max statistics to skip data
 - [ ] Run-length encoding for sorted or repetitive integer columns
-- [ ] Min/max statistics per chunk to skip data that cannot match
 - [ ] Command-line interface (`tinycol import`, `tinycol query`)
 - [ ] Unit tests and CI
