@@ -125,12 +125,27 @@ CMakeFiles/tinycol_lib.dir/src/storage.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/tinycol_lib.dir/src/storage.cpp.s"
 	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/konradpolczynski/tinycol/src/storage.cpp -o CMakeFiles/tinycol_lib.dir/src/storage.cpp.s
 
+CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o: CMakeFiles/tinycol_lib.dir/flags.make
+CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o: /Users/konradpolczynski/tinycol/src/bitpack.cpp
+CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o: CMakeFiles/tinycol_lib.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o -MF CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o.d -o CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o -c /Users/konradpolczynski/tinycol/src/bitpack.cpp
+
+CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Preprocessing CXX source to CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.i"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/konradpolczynski/tinycol/src/bitpack.cpp > CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.i
+
+CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green "Compiling CXX source to assembly CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.s"
+	/Library/Developer/CommandLineTools/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/konradpolczynski/tinycol/src/bitpack.cpp -o CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.s
+
 # Object files for target tinycol_lib
 tinycol_lib_OBJECTS = \
 "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o" \
 "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o" \
 "CMakeFiles/tinycol_lib.dir/src/query.cpp.o" \
-"CMakeFiles/tinycol_lib.dir/src/storage.cpp.o"
+"CMakeFiles/tinycol_lib.dir/src/storage.cpp.o" \
+"CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o"
 
 # External object files for target tinycol_lib
 tinycol_lib_EXTERNAL_OBJECTS =
@@ -139,9 +154,10 @@ libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o
 libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o
 libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/src/query.cpp.o
 libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/src/storage.cpp.o
+libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o
 libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/build.make
 libtinycol_lib.a: CMakeFiles/tinycol_lib.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Linking CXX static library libtinycol_lib.a"
+	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/Users/konradpolczynski/tinycol/build-release/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX static library libtinycol_lib.a"
 	$(CMAKE_COMMAND) -P CMakeFiles/tinycol_lib.dir/cmake_clean_target.cmake
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/tinycol_lib.dir/link.txt --verbose=$(VERBOSE)
 

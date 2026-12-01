@@ -240,6 +240,30 @@ bench/bench_storage.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/bench_storage.dir/build.make CMakeFiles/bench_storage.dir/bench/bench_storage.cpp.s
 .PHONY : bench/bench_storage.cpp.s
 
+src/bitpack.o: src/bitpack.cpp.o
+.PHONY : src/bitpack.o
+
+# target to build an object file
+src/bitpack.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o
+.PHONY : src/bitpack.cpp.o
+
+src/bitpack.i: src/bitpack.cpp.i
+.PHONY : src/bitpack.i
+
+# target to preprocess a source file
+src/bitpack.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.i
+.PHONY : src/bitpack.cpp.i
+
+src/bitpack.s: src/bitpack.cpp.s
+.PHONY : src/bitpack.s
+
+# target to generate assembly for a file
+src/bitpack.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/tinycol_lib.dir/build.make CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.s
+.PHONY : src/bitpack.cpp.s
+
 src/csv_reader.o: src/csv_reader.cpp.o
 .PHONY : src/csv_reader.o
 
@@ -357,6 +381,9 @@ help:
 	@echo "... bench/bench_storage.o"
 	@echo "... bench/bench_storage.i"
 	@echo "... bench/bench_storage.s"
+	@echo "... src/bitpack.o"
+	@echo "... src/bitpack.i"
+	@echo "... src/bitpack.s"
 	@echo "... src/csv_reader.o"
 	@echo "... src/csv_reader.i"
 	@echo "... src/csv_reader.s"

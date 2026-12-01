@@ -8,6 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/Users/konradpolczynski/tinycol/src/bitpack.cpp" "CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o.d"
   "/Users/konradpolczynski/tinycol/src/csv_reader.cpp" "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o.d"
   "/Users/konradpolczynski/tinycol/src/dictionary.cpp" "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o.d"
   "/Users/konradpolczynski/tinycol/src/query.cpp" "CMakeFiles/tinycol_lib.dir/src/query.cpp.o" "gcc" "CMakeFiles/tinycol_lib.dir/src/query.cpp.o.d"

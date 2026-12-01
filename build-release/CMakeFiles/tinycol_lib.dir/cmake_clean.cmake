@@ -1,4 +1,6 @@
 file(REMOVE_RECURSE
+  "CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o"
+  "CMakeFiles/tinycol_lib.dir/src/bitpack.cpp.o.d"
   "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o"
   "CMakeFiles/tinycol_lib.dir/src/csv_reader.cpp.o.d"
   "CMakeFiles/tinycol_lib.dir/src/dictionary.cpp.o"

@@ -1,5 +1,6 @@
 #include <tinycol/csv_reader.hpp>
 #include <tinycol/dictionary.hpp>
+#include <tinycol/bitpack.hpp>
 #include <tinycol/query.hpp>
 #include <cstdint>
 #include <exception>
@@ -38,6 +39,15 @@ int main() {
         std::cout << "count Cash (strings): " << tinycol::count_equal(strings, "Cash") << "\n";
         std::cout << "count Cash (codes):   " << tinycol::count_equal(dict, "Cash") << "\n";
         std::cout << "count Visa (codes):   " << tinycol::count_equal(dict, "Visa") << "\n";
+
+        // Bit-packing test on an integer column
+        const auto& fare = std::get<std::vector<int64_t>>(table.column("fare").values);
+        tinycol::PackedInts packed = tinycol::pack(fare);
+        std::cout << "fare packed: base " << packed.base
+                  << ", " << static_cast<int>(packed.bit_width) << " bits, "
+                  << packed.words.size() << " words\n";
+        std::cout << "fare round trip: "
+                  << (tinycol::unpack_int64(packed) == fare ? "OK" : "FAILED") << "\n";
 
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";

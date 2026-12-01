@@ -9,6 +9,7 @@ add_library(tinycol_lib
     src/dictionary.cpp
     src/query.cpp
     src/storage.cpp
+    src/bitpack.cpp
 )
 
 target_include_directories(tinycol_lib PUBLIC include)

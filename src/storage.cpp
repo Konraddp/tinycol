@@ -1,4 +1,5 @@
 #include <tinycol/storage.hpp>
+#include <tinycol/bitpack.hpp>
 #include <tinycol/dictionary.hpp>
 
 #include <cstddef>
@@ -14,30 +15,40 @@
 namespace {
 
 constexpr char kMagic[4] = {'T', 'C', 'O', 'L'};
-constexpr uint32_t kVersion = 1;
+constexpr uint32_t kVersion = 2;         // version written by this code
+constexpr uint32_t kOldestVersion = 1;   // oldest version that can still be read
 
 // Stored as one byte per column, so the numbers must never change.
-enum class Encoding : uint8_t { PlainInt64 = 0, DictionaryString = 1 };
+enum class Encoding : uint8_t {
+    PlainInt64 = 0,        // v1: raw 64-bit integers
+    DictionaryString = 1,  // v1: dictionary + raw 32-bit codes
+    PackedInt64 = 2,       // v2: bit-packed integers (frame of reference)
+    PackedDictionary = 3,  // v2: dictionary + bit-packed codes
+};
 
 // ---------- writing ----------
 
-// Writes the raw bytes of a single value (number or enum).
 template <typename T>
 void write_value(std::ofstream& out, T value) {
     out.write(reinterpret_cast<const char*>(&value), sizeof(T));
 }
 
-// Writes all elements of a vector as one block of raw bytes.
 template <typename T>
 void write_array(std::ofstream& out, const std::vector<T>& v) {
     out.write(reinterpret_cast<const char*>(v.data()),
               static_cast<std::streamsize>(v.size() * sizeof(T)));
 }
 
-// Strings have variable length: write the length first, then the characters.
 void write_string(std::ofstream& out, const std::string& s) {
     write_value<uint32_t>(out, static_cast<uint32_t>(s.size()));
     out.write(s.data(), static_cast<std::streamsize>(s.size()));
+}
+
+// The value count is not stored here: it is the table's row count.
+void write_packed(std::ofstream& out, const tinycol::PackedInts& p) {
+    write_value<int64_t>(out, p.base);
+    write_value<uint8_t>(out, p.bit_width);
+    write_array(out, p.words);
 }
 
 // ---------- reading ----------
@@ -71,6 +82,28 @@ std::string read_string(std::ifstream& in) {
     return s;
 }
 
+tinycol::PackedInts read_packed(std::ifstream& in, std::size_t count) {
+    tinycol::PackedInts p;
+    p.count = count;
+    p.base = read_value<int64_t>(in);
+    p.bit_width = read_value<uint8_t>(in);
+    if (p.bit_width > 64) {
+        throw std::runtime_error("Invalid bit width: " + std::to_string(p.bit_width));
+    }
+    p.words = read_array<uint64_t>(in, tinycol::packed_word_count(count, p.bit_width));
+    return p;
+}
+
+std::vector<std::string> read_dictionary(std::ifstream& in) {
+    auto size = read_value<uint32_t>(in);
+    std::vector<std::string> dictionary;
+    dictionary.reserve(size);
+    for (uint32_t i = 0; i < size; ++i) {
+        dictionary.push_back(read_string(in));
+    }
+    return dictionary;
+}
+
 }  // namespace
 
 namespace tinycol {
@@ -92,17 +125,17 @@ void write_table(const Table& table, const std::string& path) {
         write_string(out, col.name);
 
         if (col.type == ColumnType::Int64) {
-            write_value(out, Encoding::PlainInt64);
-            write_array(out, std::get<std::vector<int64_t>>(col.values));
+            write_value(out, Encoding::PackedInt64);
+            write_packed(out, pack(std::get<std::vector<int64_t>>(col.values)));
         } else {
-            write_value(out, Encoding::DictionaryString);
+            write_value(out, Encoding::PackedDictionary);
             DictionaryColumn dict =
                 dictionary_encode(std::get<std::vector<std::string>>(col.values));
             write_value<uint32_t>(out, static_cast<uint32_t>(dict.dictionary.size()));
             for (const auto& s : dict.dictionary) {
                 write_string(out, s);
             }
-            write_array(out, dict.codes);
+            write_packed(out, pack(dict.codes));
         }
     }
 
@@ -124,7 +157,7 @@ Table read_table(const std::string& path) {
         throw std::runtime_error("Not a tinycol file: " + path);
     }
     auto version = read_value<uint32_t>(in);
-    if (version != kVersion) {
+    if (version < kOldestVersion || version > kVersion) {
         throw std::runtime_error("Unsupported file version: " + std::to_string(version));
     }
     auto num_columns = read_value<uint32_t>(in);
@@ -145,12 +178,22 @@ Table read_table(const std::string& path) {
 
             case Encoding::DictionaryString: {
                 DictionaryColumn dict;
-                auto dict_size = read_value<uint32_t>(in);
-                dict.dictionary.reserve(dict_size);
-                for (uint32_t i = 0; i < dict_size; ++i) {
-                    dict.dictionary.push_back(read_string(in));
-                }
+                dict.dictionary = read_dictionary(in);
                 dict.codes = read_array<uint32_t>(in, num_rows);
+                col.type = ColumnType::String;
+                col.values = dictionary_decode(dict);
+                break;
+            }
+
+            case Encoding::PackedInt64:
+                col.type = ColumnType::Int64;
+                col.values = unpack_int64(read_packed(in, num_rows));
+                break;
+
+            case Encoding::PackedDictionary: {
+                DictionaryColumn dict;
+                dict.dictionary = read_dictionary(in);
+                dict.codes = unpack_uint32(read_packed(in, num_rows));
                 col.type = ColumnType::String;
                 col.values = dictionary_decode(dict);
                 break;
