@@ -23,3 +23,30 @@ target_link_libraries(bench_count PRIVATE tinycol_lib)
 
 add_executable(bench_storage bench/bench_storage.cpp)
 target_link_libraries(bench_storage PRIVATE tinycol_lib)
+
+# ---------- Unit tests ----------
+option(TINYCOL_BUILD_TESTS "Build unit tests" ON)
+
+if(TINYCOL_BUILD_TESTS)
+    include(FetchContent)
+    FetchContent_Declare(
+        googletest
+        URL https://github.com/google/googletest/archive/refs/tags/v1.17.0.zip
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(googletest)
+
+    enable_testing()
+    add_executable(tinycol_tests
+        tests/test_bitpack.cpp
+        tests/test_dictionary.cpp
+        tests/test_table.cpp
+    )
+    target_link_libraries(tinycol_tests PRIVATE tinycol_lib GTest::gtest_main)
+    target_compile_definitions(tinycol_tests PRIVATE
+        TINYCOL_TEST_DATA="${CMAKE_SOURCE_DIR}/tests/data"
+    )
+
+    include(GoogleTest)
+    gtest_discover_tests(tinycol_tests)
+endif()

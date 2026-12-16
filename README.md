@@ -39,7 +39,7 @@ Why it is faster:
   After that, every row is a single integer comparison, which the compiler can
   vectorize (SIMD). A string comparison has to check length and characters.
 - **Early exit.** If the filter value is not in the dictionary, the result is 0
-  without scanning a single row.
+  without scanning a single row. 
 
 ### Binary file format vs. CSV
 
