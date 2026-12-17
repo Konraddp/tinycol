@@ -1,5 +1,7 @@
 # tinycol
 
+[![CI](https://github.com/Konraddp/tinycol/actions/workflows/ci.yml/badge.svg)](https://github.com/Konraddp/tinycol/actions/workflows/ci.yml)
+
 A small columnar storage engine in C++20. It loads CSV data into typed columns,
 compresses them with dictionary encoding and bit-packing, stores tables in its
 own binary format, and runs filters directly on the compressed codes, without
@@ -111,6 +113,7 @@ Requires CMake 3.20+ and a C++20 compiler.
 ```bash
 cmake -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release
+ctest --test-dir build-release --output-on-failure   # 22 unit tests
 
 # generate 10M rows of test data (~125 MB, not checked in)
 mkdir -p data
@@ -127,6 +130,7 @@ include/tinycol/   public headers (table, csv_reader, dictionary, bitpack, query
 src/               library implementation
 apps/              command-line program
 bench/             benchmarks
+tests/             unit tests (GoogleTest) and sample data
 scripts/           test data generator
 ```
 
@@ -161,8 +165,9 @@ scripts/           test data generator
 
 - [x] Own binary file format, so data is parsed from CSV only once
 - [x] Bit-packing for integer columns and dictionary codes
+- [x] Unit tests (GoogleTest, 22 tests, run with ctest)
+- [x] CI (GitHub Actions, Ubuntu/GCC and macOS/Clang)
 - [ ] Keep dictionary codes in memory after loading
 - [ ] Chunks with per-chunk bit width and min/max statistics to skip data
 - [ ] Run-length encoding for sorted or repetitive integer columns
 - [ ] Command-line interface (`tinycol import`, `tinycol query`)
-- [ ] Unit tests and CI
