@@ -39,6 +39,7 @@ if(TINYCOL_BUILD_TESTS)
     enable_testing()
     add_executable(tinycol_tests
         tests/test_bitpack.cpp
+        tests/test_csv.cpp
         tests/test_dictionary.cpp
         tests/test_table.cpp
     )
