@@ -113,7 +113,7 @@ Requires CMake 3.20+ and a C++20 compiler.
 ```bash
 cmake -B build-release -DCMAKE_BUILD_TYPE=Release
 cmake --build build-release
-ctest --test-dir build-release --output-on-failure   # 29 unit tests
+ctest --test-dir build-release --output-on-failure   # 32 unit tests
 
 # generate 10M rows of test data (~125 MB, not checked in)
 mkdir -p data
@@ -165,7 +165,7 @@ scripts/           test data generator
 
 - [x] Own binary file format, so data is parsed from CSV only once
 - [x] Bit-packing for integer columns and dictionary codes
-- [x] Unit tests (GoogleTest, 29 tests, run with ctest)
+- [x] Unit tests (GoogleTest, 32 tests, run with ctest)
 - [x] CI (GitHub Actions, Ubuntu/GCC and macOS/Clang)
 - [ ] Keep dictionary codes in memory after loading
 - [ ] Chunks with per-chunk bit width and min/max statistics to skip data
