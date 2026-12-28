@@ -36,5 +36,8 @@ jobs:
       - name: Unit tests
         run: ctest --test-dir build --output-on-failure
 
-      - name: Smoke test (CLI on sample data)
-        run: ./build/tinycol
+      - name: Smoke test (CLI end to end)
+        run: |
+          ./build/tinycol import tests/data/sample.csv sample.tc
+          ./build/tinycol info sample.tc
+          test "$(./build/tinycol count sample.tc payment_type Cash)" = "2"

@@ -41,7 +41,7 @@ Why it is faster:
   After that, every row is a single integer comparison, which the compiler can
   vectorize (SIMD). A string comparison has to check length and characters.
 - **Early exit.** If the filter value is not in the dictionary, the result is 0
-  without scanning a single row. 
+  without scanning a single row.
 
 ### Binary file format vs. CSV
 
@@ -123,6 +123,16 @@ python3 scripts/generate_data.py 10000000
 ./build-release/bench_storage   # load from CSV vs. binary format
 ```
 
+## Usage
+
+```bash
+./build-release/tinycol import data/trips.csv data/trips.tc   # convert CSV to the tinycol format
+./build-release/tinycol info data/trips.tc                    # rows, columns and types
+./build-release/tinycol count data/trips.tc payment_type Cash # rows where a string column equals a value
+```
+
+`count` currently works on string columns, where it filters on dictionary codes.
+
 ## Project structure
 
 ```
@@ -166,8 +176,9 @@ scripts/           test data generator
 - [x] Own binary file format, so data is parsed from CSV only once
 - [x] Bit-packing for integer columns and dictionary codes
 - [x] Unit tests (GoogleTest, 32 tests, run with ctest)
-- [x] CI (GitHub Actions, Ubuntu/GCC and macOS/Clang)
+- [x] CI (GitHub Actions, Ubuntu/GCC and macOS/Clang, warnings as errors)
+- [x] Command-line interface (`import`, `info`, `count` on string columns)
+- [ ] `count` on integer columns
 - [ ] Keep dictionary codes in memory after loading
 - [ ] Chunks with per-chunk bit width and min/max statistics to skip data
 - [ ] Run-length encoding for sorted or repetitive integer columns
-- [ ] Command-line interface (`tinycol import`, `tinycol query`)

@@ -1,57 +1,68 @@
 #include <tinycol/csv_reader.hpp>
 #include <tinycol/dictionary.hpp>
-#include <tinycol/bitpack.hpp>
 #include <tinycol/query.hpp>
-#include <cstdint>
+#include <tinycol/storage.hpp>
+
 #include <exception>
 #include <iostream>
+#include <stdexcept>
 #include <string>
 #include <variant>
 #include <vector>
 
-int main() {
+namespace {
+
+void print_usage() {
+    std::cerr << "usage:\n"
+                 "  tinycol import <input.csv> <output.tc>    convert a CSV file to the tinycol format\n"
+                 "  tinycol info   <file.tc>                  show rows, columns and types\n"
+                 "  tinycol count  <file.tc> <column> <value> count rows where column equals value\n";
+}
+
+int cmd_import(const std::string& csv_path, const std::string& tc_path) {
+    tinycol::Table table = tinycol::read_csv(csv_path);
+    tinycol::write_table(table, tc_path);
+    std::cout << "imported " << table.num_rows() << " rows and " << table.num_columns()
+              << " columns into " << tc_path << "\n";
+    return 0;
+}
+
+int cmd_info(const std::string& tc_path) {
+    tinycol::Table table = tinycol::read_table(tc_path);
+    std::cout << table.num_rows() << " rows, " << table.num_columns() << " columns\n";
+    for (const auto& col : table.columns) {
+        std::cout << "  " << col.name << ": "
+                  << (col.type == tinycol::ColumnType::Int64 ? "Int64" : "String") << "\n";
+    }
+    return 0;
+}
+
+int cmd_count(const std::string& tc_path, const std::string& column, const std::string& value) {
+    tinycol::Table table = tinycol::read_table(tc_path);
+    const auto& col = table.column(column);
+    if (col.type != tinycol::ColumnType::String) {
+        throw std::runtime_error("count currently supports string columns only: " + column);
+    }
+    const auto& strings = std::get<std::vector<std::string>>(col.values);
+    std::cout << tinycol::count_equal(tinycol::dictionary_encode(strings), value) << "\n";
+    return 0;
+}
+
+}  // namespace
+
+int main(int argc, char** argv) {
+    // argv[0] is the program name, the actual arguments start at argv[1]
+    const std::vector<std::string> args(argv + 1, argv + argc);
+
     try {
-        tinycol::Table table = tinycol::read_csv("tests/data/sample.csv");
+        if (args.size() == 3 && args[0] == "import") return cmd_import(args[1], args[2]);
+        if (args.size() == 2 && args[0] == "info") return cmd_info(args[1]);
+        if (args.size() == 4 && args[0] == "count") return cmd_count(args[1], args[2], args[3]);
 
-        // Overview of all columns
-        for (const auto& col : table.columns) {
-            std::cout << col.name << ": "
-                      << (col.type == tinycol::ColumnType::Int64 ? "Int64" : "String")
-                      << ", " << col.size() << " values\n";
-        }
-
-        // Dictionary encoding test on a string column
-        const auto& col = table.column("payment_type");
-        const auto& strings = std::get<std::vector<std::string>>(col.values);
-        tinycol::DictionaryColumn dict = tinycol::dictionary_encode(strings);
-
-        std::cout << "dictionary:";
-        for (const auto& s : dict.dictionary) std::cout << " " << s;
-        std::cout << "\ncodes:";
-        for (uint32_t c : dict.codes) std::cout << " " << c;
-        std::cout << "\n";
-
-        // Round trip: decoding must give back the original values
-        bool ok = tinycol::dictionary_decode(dict) == strings;
-        std::cout << "round trip: " << (ok ? "OK" : "FAILED") << "\n";
-
-        // Query test: both versions must return the same count
-        std::cout << "count Cash (strings): " << tinycol::count_equal(strings, "Cash") << "\n";
-        std::cout << "count Cash (codes):   " << tinycol::count_equal(dict, "Cash") << "\n";
-        std::cout << "count Visa (codes):   " << tinycol::count_equal(dict, "Visa") << "\n";
-
-        // Bit-packing test on an integer column
-        const auto& fare = std::get<std::vector<int64_t>>(table.column("fare").values);
-        tinycol::PackedInts packed = tinycol::pack(fare);
-        std::cout << "fare packed: base " << packed.base
-                  << ", " << static_cast<int>(packed.bit_width) << " bits, "
-                  << packed.words.size() << " words\n";
-        std::cout << "fare round trip: "
-                  << (tinycol::unpack_int64(packed) == fare ? "OK" : "FAILED") << "\n";
-
+        print_usage();
+        return 2;  // conventional exit code for wrong usage
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";
         return 1;
     }
-    return 0;
 }
