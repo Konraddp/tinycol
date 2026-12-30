@@ -9,6 +9,9 @@
 #include <string>
 #include <variant>
 #include <vector>
+#include <charconv>
+#include <cstdint>
+#include <system_error>
 
 namespace {
 
@@ -37,14 +40,27 @@ int cmd_info(const std::string& tc_path) {
     return 0;
 }
 
+// Parses the whole string as a 64-bit integer; "12abc" or "" are rejected.
+int64_t parse_int(const std::string& s) {
+    int64_t value = 0;
+    const char* end = s.data() + s.size();
+    auto [ptr, ec] = std::from_chars(s.data(), end, value);
+    if (s.empty() || ec != std::errc{} || ptr != end) {
+        throw std::runtime_error("not an integer: " + s);
+    }
+    return value;
+}
+
 int cmd_count(const std::string& tc_path, const std::string& column, const std::string& value) {
     tinycol::Table table = tinycol::read_table(tc_path);
     const auto& col = table.column(column);
-    if (col.type != tinycol::ColumnType::String) {
-        throw std::runtime_error("count currently supports string columns only: " + column);
+    if (col.type == tinycol::ColumnType::String) {
+        const auto& strings = std::get<std::vector<std::string>>(col.values);
+        std::cout << tinycol::count_equal(tinycol::dictionary_encode(strings), value) << "\n";
+    } else {
+        const auto& ints = std::get<std::vector<int64_t>>(col.values);
+        std::cout << tinycol::count_equal(ints, parse_int(value)) << "\n";
     }
-    const auto& strings = std::get<std::vector<std::string>>(col.values);
-    std::cout << tinycol::count_equal(tinycol::dictionary_encode(strings), value) << "\n";
     return 0;
 }
 

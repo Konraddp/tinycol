@@ -54,3 +54,10 @@ TEST(Query, UnknownValueGivesZero) {
     auto dict = tinycol::dictionary_encode({"Cash", "Card"});
     EXPECT_EQ(tinycol::count_equal(dict, "Visa"), 0u);
 }
+
+TEST(Query, CountEqualOnIntegers) {
+    std::vector<int64_t> values = {1, 3, 1, -2, 1};
+    EXPECT_EQ(tinycol::count_equal(values, 1), 3u);
+    EXPECT_EQ(tinycol::count_equal(values, -2), 1u);
+    EXPECT_EQ(tinycol::count_equal(values, 7), 0u);
+}
