@@ -3,6 +3,16 @@
 
 namespace tinycol {
 
+std::size_t count_equal(const std::vector<int64_t>& values, int64_t target) {
+    std::size_t count = 0;
+    for (int64_t v : values) {
+        if (v == target) {
+            ++count;
+        }
+    }
+    return count;
+}
+
 std::size_t count_equal(const std::vector<std::string>& values, const std::string& target) {
     std::size_t count = 0;
     for (const auto& v : values) {
