@@ -15,11 +15,12 @@
 
 namespace {
 
-void print_usage() {
-    std::cerr << "usage:\n"
-                 "  tinycol import <input.csv> <output.tc>    convert a CSV file to the tinycol format\n"
-                 "  tinycol info   <file.tc>                  show rows, columns and types\n"
-                 "  tinycol count  <file.tc> <column> <value> count rows where column equals value\n";
+void print_usage(std::ostream& out) {
+    out << "usage:\n"
+           "  tinycol import <input.csv> <output.tc>    convert a CSV file to the tinycol format\n"
+           "  tinycol info   <file.tc>                  show rows, columns and types\n"
+           "  tinycol count  <file.tc> <column> <value> count rows where column equals value\n"
+           "  tinycol --help                            show this help\n";
 }
 
 int cmd_import(const std::string& csv_path, const std::string& tc_path) {
@@ -71,11 +72,15 @@ int main(int argc, char** argv) {
     const std::vector<std::string> args(argv + 1, argv + argc);
 
     try {
+        if (args.size() == 1 && (args[0] == "--help" || args[0] == "-h")) {
+            print_usage(std::cout);
+            return 0;
+        }
         if (args.size() == 3 && args[0] == "import") return cmd_import(args[1], args[2]);
         if (args.size() == 2 && args[0] == "info") return cmd_info(args[1]);
         if (args.size() == 4 && args[0] == "count") return cmd_count(args[1], args[2], args[3]);
 
-        print_usage();
+        print_usage(std::cerr);
         return 2;  // conventional exit code for wrong usage
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << "\n";
