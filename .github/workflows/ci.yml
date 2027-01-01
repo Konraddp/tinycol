@@ -42,3 +42,4 @@ jobs:
           ./build/tinycol info sample.tc
           test "$(./build/tinycol count sample.tc payment_type Cash)" = "2"
           test "$(./build/tinycol count sample.tc fare 12)" = "1"
+          ./build/tinycol --help

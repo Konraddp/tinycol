@@ -130,6 +130,7 @@ python3 scripts/generate_data.py 10000000
 ./build-release/tinycol info data/trips.tc                    # rows, columns and types
 ./build-release/tinycol count data/trips.tc payment_type Cash # rows where a string column equals a value
 ./build-release/tinycol count data/trips.tc passengers 1      # rows where an integer column equals a value
+./build-release/tinycol --help                                # list all commands
 ```
 
 `count` works on string columns (using dictionary codes) and on integer columns.
